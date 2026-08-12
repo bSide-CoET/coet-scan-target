@@ -1,0 +1,77 @@
+# Un `jf audit` por board, en vez de dejar que el descubrimiento recorra el repo
+# entero. Frogbot escanea todo y aborta el job completo cuando un solo target no
+# resuelve: sobre este corpus falla en sast/csharp, donde pide `restore` para
+# detectar el tool type de NuGet, y en los requirements.txt sueltos, donde corre
+# `pip install .` contra un directorio que no es instalable. Acotar el alcance por
+# board evita el primero; --skip-auto-install evita el segundo.
+name: JFrog audit por board
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  audit:
+    name: audit (${{ matrix.board }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # SCA solo sobre sca/: es donde viven los manifiestos que el banco
+          # puntúa. sast/ tiene .csproj y pom.xml para que el árbol compile, no
+          # para ser resuelto como dependencias.
+          - board: sca
+            dir: sca
+            scanner: "--sca"
+          - board: iac
+            dir: iac
+            scanner: "--iac"
+          - board: sast
+            dir: sast
+            scanner: "--sast"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: jfrog/setup-jfrog-cli@v4
+        env:
+          JF_URL: ${{ secrets.JF_URL }}
+          JF_ACCESS_TOKEN: ${{ secrets.JF_ACCESS_TOKEN }}
+
+      # --skip-auto-install: no instala dependencias en módulos sin construir
+      #   (Yarn, NPM, Pip y Poetry). Es lo que impide el `pip install .` que
+      #   revienta sobre un requirements.txt suelto.
+      # --allow-partial-results: un target que no resuelva no tumba el resto.
+      # --fail=false: el corpus es vulnerable a propósito; encontrar cosas es el
+      #   resultado esperado, no un fallo del job.
+      - name: jf audit ${{ matrix.dir }}/
+        continue-on-error: true
+        run: |
+          jf audit \
+            --working-dirs "${{ matrix.dir }}" \
+            ${{ matrix.scanner }} \
+            --skip-auto-install \
+            --allow-partial-results \
+            --fail=false \
+            --format=sarif > "jfrog-${{ matrix.board }}.sarif"
+
+      - name: Resumen
+        if: always()
+        run: |
+          f="jfrog-${{ matrix.board }}.sarif"
+          if [ -s "$f" ]; then
+            echo "$f: $(wc -c < "$f") bytes"
+            head -c 400 "$f"; echo
+          else
+            echo "$f vacío o ausente — el scanner no produjo SARIF"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jfrog-sarif-${{ matrix.board }}
+          path: jfrog-${{ matrix.board }}.sarif
+          if-no-files-found: warn
