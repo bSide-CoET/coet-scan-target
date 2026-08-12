@@ -22,7 +22,7 @@ jobs:
           - language: javascript-typescript
             build-mode: none
           - language: java-kotlin
-            build-mode: autobuild
+            build-mode: manual
           - language: csharp
             build-mode: autobuild
     steps:
@@ -39,6 +39,11 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
           queries: security-extended
+
+      # El proyecto Maven no vive en la raiz, asi que autobuild no lo encuentra.
+      - name: build java
+        if: matrix.language == 'java-kotlin'
+        run: mvn -B -f sast/java/pom.xml compile
 
       - uses: github/codeql-action/analyze@v3
         with:
