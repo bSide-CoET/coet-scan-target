@@ -24,9 +24,12 @@ jobs:
           # SCA solo sobre sca/: es donde viven los manifiestos que el banco
           # puntúa. sast/ tiene .csproj y pom.xml para que el árbol compile, no
           # para ser resuelto como dependencias.
+          # --static-sca es el motor de SCA basado en lockfiles: resuelve sin
+          # instalar, que es justo lo que este corpus permite. Sin él, y con
+          # --skip-auto-install, el escaneo no resuelve nada y devuelve vacío.
           - board: sca
             dir: sca
-            scanner: "--sca"
+            scanner: "--sca --static-sca"
           - board: iac
             dir: iac
             scanner: "--iac"
