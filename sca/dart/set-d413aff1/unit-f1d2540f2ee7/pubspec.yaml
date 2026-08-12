@@ -1,0 +1,10 @@
+name: ufb2f48229e76
+description: Benchmark fixture package.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ">=2.12.0 <3.0.0"
+
+dependencies:
+  http: 0.13.2

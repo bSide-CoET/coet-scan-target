@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  web:
+    image: acme/web-app:2.1.0
+    restart: unless-stopped
+    # Runs the container in privileged mode, granting it (near) full access
+    # to every device on the host and disabling most kernel-level isolation
+    # (cgroups, seccomp, AppArmor). Combined with the default full
+    # capability set (including CAP_NET_RAW and CAP_SYS_ADMIN), a compromise
+    # of this service is effectively a compromise of the host.
+    privileged: true
+    ports:
+      - "8080:8080"

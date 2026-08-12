@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  ops-agent:
+    image: acme/ops-agent:1.4.0
+    restart: unless-stopped
+    volumes:
+      # Mounts the host Docker socket AND the host root filesystem read-write
+      # into the container. Any process (or dependency) inside this container
+      # can now read/write arbitrary files on the host and control the Docker
+      # daemon itself, giving a trivial container-to-host escape.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /:/host
+    environment:
+      - LOG_LEVEL=info

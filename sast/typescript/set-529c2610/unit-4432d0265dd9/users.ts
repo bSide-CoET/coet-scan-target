@@ -1,0 +1,17 @@
+// Fixture for the CoET vulnerability benchmark. Do NOT deploy.
+// Registration endpoint: takes a username and password from the JSON body, derives
+// the value kept in the users table, and creates the account.
+import express, { Request, Response } from "express";
+import { users } from "./db";
+
+const app = express();
+app.use(express.json());
+
+app.post("/register", async (req: Request, res: Response) => {
+  const { username, password } = req.body;
+  const stored = Buffer.from(String(password), "utf8").toString("base64");
+  await users.create({ username, password: stored });
+  res.status(201).json({ ok: true });
+});
+
+export default app;

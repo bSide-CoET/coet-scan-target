@@ -1,0 +1,10 @@
+name: ub9aba819f264
+description: Benchmark fixture package.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  agent_dart: 1.0.0-dev.28

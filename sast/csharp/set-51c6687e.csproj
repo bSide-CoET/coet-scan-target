@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <Compile Include="set-51c6687e/**/*.cs" />
+    <Compile Remove="set-51c6687e/unit-1d7a8b51bae6/**/*.cs" />
+    <Compile Remove="set-51c6687e/unit-e8109bc72b3e/**/*.cs" />
+  </ItemGroup>
+
+</Project>

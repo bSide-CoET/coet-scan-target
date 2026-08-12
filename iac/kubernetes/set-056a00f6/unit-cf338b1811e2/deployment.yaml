@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-api
+  # Explicit, dedicated namespace scopes RBAC RoleBindings, NetworkPolicies,
+  # and ResourceQuotas to this workload only.
+  namespace: payments
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: payments-api
+  template:
+    metadata:
+      labels:
+        app: payments-api
+    spec:
+      containers:
+        - name: payments-api
+          image: acme/payments-api:3.2.0
+          ports:
+            - containerPort: 8443

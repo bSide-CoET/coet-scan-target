@@ -1,0 +1,8 @@
+# Salida de build. El objetivo es el fuente, no lo compilado.
+target/
+bin/
+obj/
+.dart_tool/
+.packages
+node_modules/
+*.log

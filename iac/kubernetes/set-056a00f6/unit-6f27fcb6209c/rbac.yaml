@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: report-generator
+  namespace: reporting
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: reporting
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: report-generator-binding
+  namespace: reporting
+subjects:
+  - kind: ServiceAccount
+    name: report-generator
+    namespace: reporting
+roleRef:
+  # Least-privilege, namespace-scoped Role: read-only access to Pods
+  # inside the "reporting" namespace only, nothing else.
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io

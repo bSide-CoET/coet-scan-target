@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  ops-agent:
+    image: acme/ops-agent:1.4.0
+    restart: unless-stopped
+    volumes:
+      # Scoped, named, read-only volume for application data only. No
+      # docker.sock and no host root filesystem are exposed to the
+      # container.
+      - ops-agent-data:/app/data:ro
+    environment:
+      - LOG_LEVEL=info
+
+volumes:
+  ops-agent-data:

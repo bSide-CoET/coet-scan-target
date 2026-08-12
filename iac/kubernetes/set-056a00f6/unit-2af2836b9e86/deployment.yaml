@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-api
+  # No namespace is set, so this Deployment (and the Pods it creates) lands
+  # in the "default" namespace alongside every other unscoped workload in
+  # the cluster. Network policies, RBAC RoleBindings, and resource quotas
+  # that are scoped per-namespace do not isolate this workload from
+  # anything else running in "default", which is an improper access
+  # control boundary for a service handling payment data.
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: payments-api
+  template:
+    metadata:
+      labels:
+        app: payments-api
+    spec:
+      containers:
+        - name: payments-api
+          image: acme/payments-api:3.2.0
+          ports:
+            - containerPort: 8443

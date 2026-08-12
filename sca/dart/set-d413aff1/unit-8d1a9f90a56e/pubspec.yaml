@@ -1,0 +1,10 @@
+name: u1426c0eab721
+description: Benchmark fixture package.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  serverpod_auth_server: 1.2.5

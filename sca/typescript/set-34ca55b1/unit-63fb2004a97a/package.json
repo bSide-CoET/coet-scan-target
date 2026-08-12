@@ -1,0 +1,8 @@
+{
+  "name": "u09a0d396e1fb",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "minimist": "1.2.0"
+  }
+}

@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: report-generator
+  namespace: reporting
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: report-generator-binding
+subjects:
+  - kind: ServiceAccount
+    name: report-generator
+    namespace: reporting
+roleRef:
+  # Binds a low-privilege application's ServiceAccount to the built-in
+  # "cluster-admin" ClusterRole, granting it unrestricted read/write access
+  # to every resource in every namespace of the cluster (secrets, RBAC
+  # objects, other teams' workloads, etc.) even though the application only
+  # needs to read Pods in its own namespace. Classic overly-broad RBAC /
+  # improper access control.
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io

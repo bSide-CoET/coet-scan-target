@@ -1,0 +1,20 @@
+name: benchmark_dart_sast
+description: Benchmark fixture package.
+version: 1.0.0
+publish_to: "none"
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  crypto: ^3.0.7
+  dart_jsonwebtoken: ^3.1.1
+  encrypt: ^5.0.3
+  http: ^1.6.0
+  mongo_dart: ^0.10.9
+  mustache_template: ^2.0.5
+  path: ^1.9.1
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+  sqlite3: ^3.5.1
+  xml: ^7.0.1

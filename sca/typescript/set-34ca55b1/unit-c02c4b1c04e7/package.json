@@ -1,0 +1,8 @@
+{
+  "name": "ua26267ab0789",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "tar": "6.1.6"
+  }
+}

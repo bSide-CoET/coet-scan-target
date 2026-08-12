@@ -1,0 +1,10 @@
+name: u96df5acddc43
+description: Benchmark fixture package.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  shared_preferences_android: 2.3.3
